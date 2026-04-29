@@ -1,65 +1,250 @@
-import Image from "next/image";
+"use client";
 
+import { useState } from "react";
+
+/* ── Inline SVG Icons ── */
+const IconMail = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+    <rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/>
+  </svg>
+);
+const IconPhone = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+    <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.7A2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.56-.56a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+  </svg>
+);
+const IconLinkedIn = () => (
+  <svg viewBox="0 0 24 24" fill="currentColor">
+    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+  </svg>
+);
+const IconLocation = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+  </svg>
+);
+const IconCalendar = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+    <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+  </svg>
+);
+const IconMapPin = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+    <circle cx="12" cy="9" r="2.5"/>
+  </svg>
+);
+
+/* ── Tab definitions ── */
+const TABS = ["Projects", "Skills", "Education"] as const;
+type Tab = (typeof TABS)[number];
+
+/* ── Main Page ── */
 export default function Home() {
+  const [activeTab, setActiveTab] = useState<Tab>("Projects");
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <header className="header">
+        <div className="header-inner">
+          <span className="header-logo">PSP</span>
+          <div className="header-status">
+            <span className="status-dot" />
+            <span>OPEN TO OPPORTUNITIES</span>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </header>
+
+      <main>
+        <div className="container">
+          <div className="page-content">
+            {/* Hero */}
+            <section className="hero">
+              <div className="hero-layout">
+                <div className="hero-left">
+                  <div className="hero-eyebrow">Portfolio</div>
+                  <h1 className="hero-name">
+                    Pushpendra Singh <span>Parihar</span>
+                  </h1>
+                  <p className="hero-role">Data Visualization &amp; Analytics</p>
+                  <p className="hero-tagline">
+                    Turning raw government data into interactive dashboards
+                    that drive policy decisions.
+                  </p>
+                </div>
+                <div className="hero-right">
+                  <a id="contact-email" href="mailto:payneparihar13@gmail.com" className="contact-chip">
+                    <IconMail />payneparihar13@gmail.com
+                  </a>
+                  <a id="contact-phone" href="tel:+918755018183" className="contact-chip">
+                    <IconPhone />+91 87550 18183
+                  </a>
+                  <a id="contact-linkedin" href="https://linkedin.com/in/pushpendraaa" target="_blank" rel="noopener noreferrer" className="contact-chip">
+                    <IconLinkedIn />LinkedIn
+                  </a>
+                  <span className="contact-chip" id="contact-location">
+                    <IconLocation />New Delhi, India
+                  </span>
+                </div>
+              </div>
+            </section>
+
+            {/* Tabs */}
+            <nav className="tabs-nav" role="tablist" aria-label="Portfolio sections">
+              {TABS.map((tab) => (
+                <button
+                  key={tab}
+                  id={`tab-${tab.toLowerCase()}`}
+                  role="tab"
+                  aria-selected={activeTab === tab}
+                  className={`tab-btn${activeTab === tab ? " active" : ""}`}
+                  onClick={() => setActiveTab(tab)}
+                >
+                  {tab}
+                </button>
+              ))}
+            </nav>
+
+            {/* Panels */}
+            <div role="tabpanel" className="tab-panel" key={activeTab} aria-labelledby={`tab-${activeTab.toLowerCase()}`}>
+              {activeTab === "Projects" && <ProjectsPanel />}
+              {activeTab === "Skills" && <SkillsPanel />}
+              {activeTab === "Education" && <EducationPanel />}
+            </div>
+          </div>
         </div>
       </main>
+
+      <footer className="footer">
+        <div className="footer-inner">
+          <span className="footer-text">© 2026 Pushpendra Singh Parihar</span>
+          <div className="footer-links">
+            <a href="mailto:payneparihar13@gmail.com" className="footer-link" id="footer-email">EMAIL</a>
+            <a href="https://linkedin.com/in/pushpendraaa" target="_blank" rel="noopener noreferrer" className="footer-link" id="footer-linkedin">LINKEDIN</a>
+          </div>
+        </div>
+      </footer>
+    </>
+  );
+}
+
+/* ═══════════════════════════════════════════════════
+   PROJECTS — side-by-side, impact-focused bullets
+   ═══════════════════════════════════════════════════ */
+function ProjectsPanel() {
+  const projects = [
+    {
+      title: "India Agricultural Productivity Analysis",
+      date: "April 2026",
+      context: "DVA Capstone",
+      stack: ["Python", "Pandas", "Tableau", "Jupyter"],
+      bullets: [
+        "Led a 6-member team analyzing yield patterns across 707 districts and 55+ crops over a 22-year span",
+        "Built Python ETL pipeline resolving 4,948 data quality issues in raw government datasets",
+        "Designed interactive Tableau dashboard with state, crop, and year filters for yield KPI tracking",
+        "Identified eastern states\u2019 yield deficit vs. national median \u2014 informing NABARD credit allocation strategy",
+      ],
+    },
+    {
+      title: "Renewable Energy Potential vs. Generation Gap",
+      date: "December 2025",
+      context: "DVA Capstone",
+      stack: ["Python", "Pandas", "Excel", "Tableau"],
+      bullets: [
+        "Led a 6-member team assessing generation-to-potential gaps across 5 renewable sources and Indian states",
+        "Engineered cleaning pipeline to standardize mixed-unit government data (MW/MU) for cross-source comparison",
+        "Defined CUF and Potential\u2013Capacity Gap KPIs to rank states by untapped investment opportunity",
+        "Delivered Tableau dashboard with multi-filter support for renewable infrastructure planning",
+      ],
+    },
+  ];
+
+  return (
+    <div className="projects-grid">
+      {projects.map((p, i) => (
+        <article key={i} className="project-card">
+          <h2 className="project-title">{p.title}</h2>
+          <div className="project-meta-row">
+            <span className="project-context">{p.context}</span>
+            <span className="project-date">{p.date}</span>
+          </div>
+          <div className="project-stack">
+            {p.stack.map((s) => (
+              <span key={s} className="stack-tag">{s}</span>
+            ))}
+          </div>
+          <ul className="project-bullets">
+            {p.bullets.map((b, j) => (
+              <li key={j}><span>{b}</span></li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+/* ═══════════════════════════════════════════════════
+   SKILLS — grouped by job function, not tool type
+   ═══════════════════════════════════════════════════ */
+function SkillsPanel() {
+  const categories = [
+    {
+      label: "Dashboard & Reporting",
+      desc: "Building interactive visual layers for stakeholder decisions",
+      tags: ["Tableau", "Dashboards", "Filters", "Calculated Fields", "KPIs", "Matplotlib", "Seaborn"],
+    },
+    {
+      label: "Data Engineering",
+      desc: "Cleaning, transforming, and preparing data for analysis",
+      tags: ["Python", "Pandas", "NumPy", "ETL Pipelines", "Data Cleaning", "EDA", "Jupyter"],
+    },
+    {
+      label: "Business Intelligence",
+      desc: "Translating patterns into actionable recommendations",
+      tags: ["Statistical Analysis", "KPI Design", "Data Storytelling", "Business Insights"],
+    },
+    {
+      label: "Productivity Tools",
+      desc: "Day-to-day analysis and collaboration workflows",
+      tags: ["Excel", "Pivot Tables", "VLOOKUP", "Google Sheets"],
+    },
+  ];
+
+  return (
+    <div className="skills-grid">
+      {categories.map((cat) => (
+        <div key={cat.label} className="skill-category">
+          <p className="skill-cat-label">{cat.label}</p>
+          <p className="skill-cat-desc">{cat.desc}</p>
+          <div className="skill-tags">
+            {cat.tags.map((tag) => (
+              <span key={tag} className="skill-tag">{tag}</span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* ═══════════════════════════════════════════════════
+   EDUCATION
+   ═══════════════════════════════════════════════════ */
+function EducationPanel() {
+  return (
+    <div className="edu-panel-inner">
+      <div className="edu-card">
+        <div className="edu-header">
+          <h2 className="edu-degree">Bachelor of Computer Science and AI</h2>
+          <span className="edu-gpa">8.1 CGPA</span>
+        </div>
+        <p className="edu-school">Newton School of Technology</p>
+        <div className="edu-meta">
+          <span className="edu-period"><IconCalendar />08/2024 – Present</span>
+          <span className="edu-location"><IconMapPin />Sonipat, Haryana</span>
+        </div>
+      </div>
     </div>
   );
 }
