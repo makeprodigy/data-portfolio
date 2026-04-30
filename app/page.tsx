@@ -169,7 +169,7 @@ function ProjectsPanel() {
       link: "https://public.tableau.com/app/profile/pushpendra.parihar/viz/Group17_SectionA_Dashboard_Final/1ExecutiveSummary",
       linkText: "View Dashboard ↗",
       bullets: [
-        "Collaborated in a 6-member team analyzing yield patterns across 707 districts and 55+ crops over a 22-year span",
+        "Led a 6-member team analyzing yield patterns across 707 districts and 55+ crops over a 22-year span",
         "Built Python ETL pipeline resolving 4,948 data quality issues in raw government datasets",
         "Designed interactive Tableau dashboard with state, crop, and year filters for yield KPI tracking",
         "Identified eastern states\u2019 yield deficit vs. national median \u2014 informing NABARD credit allocation strategy",
