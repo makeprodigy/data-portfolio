@@ -34,6 +34,11 @@ const IconMapPin = () => (
     <circle cx="12" cy="9" r="2.5"/>
   </svg>
 );
+const IconDocument = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
+  </svg>
+);
 
 /* ── Tab definitions ── */
 const TABS = ["Projects", "Skills", "Education"] as const;
@@ -42,6 +47,19 @@ type Tab = (typeof TABS)[number];
 /* ── Main Page ── */
 export default function Home() {
   const [activeTab, setActiveTab] = useState<Tab>("Projects");
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedPhone, setCopiedPhone] = useState(false);
+
+  const handleCopy = (text: string, type: "email" | "phone") => {
+    navigator.clipboard.writeText(text);
+    if (type === "email") {
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2000);
+    } else {
+      setCopiedPhone(true);
+      setTimeout(() => setCopiedPhone(false), 2000);
+    }
+  };
 
   return (
     <>
@@ -57,59 +75,69 @@ export default function Home() {
 
       <main>
         <div className="container">
-          <div className="page-content">
-            {/* Hero */}
-            <section className="hero">
-              <div className="hero-layout">
-                <div className="hero-left">
-                  <div className="hero-eyebrow">Portfolio</div>
-                  <h1 className="hero-name">
-                    Pushpendra Singh <span>Parihar</span>
-                  </h1>
-                  <p className="hero-role">Data Visualization &amp; Analytics</p>
-                  <p className="hero-tagline">
-                    Turning raw government data into interactive dashboards
-                    that drive policy decisions.
-                  </p>
+          <div className="page-content two-column-layout">
+            {/* Left Column: Hero Details */}
+            <div className="left-column">
+              <section className="hero">
+                <div className="hero-layout">
+                  <div className="hero-left">
+                    <div className="hero-eyebrow">Portfolio</div>
+                    <h1 className="hero-name">
+                      Pushpendra Singh Parihar
+                    </h1>
+                    <p className="hero-role">Data Visualization &amp; Analytics</p>
+                    <p className="hero-tagline">
+                      Data Visualization &amp; Analytics Student with hands-on experience building analytics pipelines
+                      and interactive Tableau dashboards on real-world datasets (345K+ records). Skilled in Python
+                      (Pandas, NumPy, Matplotlib, Seaborn), Excel, and Google Sheets, with a strong foundation in
+                      ETL, EDA, and translating complex data into actionable business insights.
+                    </p>
+                  </div>
+                  <div className="hero-right">
+                    <a id="cta-resume" href="/Resume.pdf" target="_blank" rel="noopener noreferrer" className="contact-chip" style={{ borderColor: "var(--accent)", color: "var(--accent)", background: "var(--accent-dim)" }}>
+                      <IconDocument />View Resume
+                    </a>
+                    <button id="contact-email" onClick={() => handleCopy("payneparihar13@gmail.com", "email")} className="contact-chip">
+                      <IconMail />{copiedEmail ? "Copied!" : "payneparihar13@gmail.com"}
+                    </button>
+                    <button id="contact-phone" onClick={() => handleCopy("+91 87550 18183", "phone")} className="contact-chip">
+                      <IconPhone />{copiedPhone ? "Copied!" : "+91 87550 18183"}
+                    </button>
+                    <a id="contact-linkedin" href="https://www.linkedin.com/in/pushpendra-parihar2025/" target="_blank" rel="noopener noreferrer" className="contact-chip">
+                      <IconLinkedIn />LinkedIn
+                    </a>
+                    <span className="contact-chip" id="contact-location">
+                      <IconLocation />New Delhi, India
+                    </span>
+                  </div>
                 </div>
-                <div className="hero-right">
-                  <a id="contact-email" href="mailto:payneparihar13@gmail.com" className="contact-chip">
-                    <IconMail />payneparihar13@gmail.com
-                  </a>
-                  <a id="contact-phone" href="tel:+918755018183" className="contact-chip">
-                    <IconPhone />+91 87550 18183
-                  </a>
-                  <a id="contact-linkedin" href="https://linkedin.com/in/pushpendraaa" target="_blank" rel="noopener noreferrer" className="contact-chip">
-                    <IconLinkedIn />LinkedIn
-                  </a>
-                  <span className="contact-chip" id="contact-location">
-                    <IconLocation />New Delhi, India
-                  </span>
-                </div>
+              </section>
+            </div>
+
+            {/* Right Column: Toggleable Sections */}
+            <div className="right-column">
+              {/* Tabs */}
+              <nav className="tabs-nav" role="tablist" aria-label="Portfolio sections">
+                {TABS.map((tab) => (
+                  <button
+                    key={tab}
+                    id={`tab-${tab.toLowerCase()}`}
+                    role="tab"
+                    aria-selected={activeTab === tab}
+                    className={`tab-btn${activeTab === tab ? " active" : ""}`}
+                    onClick={() => setActiveTab(tab)}
+                  >
+                    {tab}
+                  </button>
+                ))}
+              </nav>
+
+              {/* Panels */}
+              <div role="tabpanel" className="tab-panel" key={activeTab} aria-labelledby={`tab-${activeTab.toLowerCase()}`}>
+                {activeTab === "Projects" && <ProjectsPanel />}
+                {activeTab === "Skills" && <SkillsPanel />}
+                {activeTab === "Education" && <EducationPanel />}
               </div>
-            </section>
-
-            {/* Tabs */}
-            <nav className="tabs-nav" role="tablist" aria-label="Portfolio sections">
-              {TABS.map((tab) => (
-                <button
-                  key={tab}
-                  id={`tab-${tab.toLowerCase()}`}
-                  role="tab"
-                  aria-selected={activeTab === tab}
-                  className={`tab-btn${activeTab === tab ? " active" : ""}`}
-                  onClick={() => setActiveTab(tab)}
-                >
-                  {tab}
-                </button>
-              ))}
-            </nav>
-
-            {/* Panels */}
-            <div role="tabpanel" className="tab-panel" key={activeTab} aria-labelledby={`tab-${activeTab.toLowerCase()}`}>
-              {activeTab === "Projects" && <ProjectsPanel />}
-              {activeTab === "Skills" && <SkillsPanel />}
-              {activeTab === "Education" && <EducationPanel />}
             </div>
           </div>
         </div>
@@ -120,7 +148,7 @@ export default function Home() {
           <span className="footer-text">© 2026 Pushpendra Singh Parihar</span>
           <div className="footer-links">
             <a href="mailto:payneparihar13@gmail.com" className="footer-link" id="footer-email">EMAIL</a>
-            <a href="https://linkedin.com/in/pushpendraaa" target="_blank" rel="noopener noreferrer" className="footer-link" id="footer-linkedin">LINKEDIN</a>
+            <a href="https://www.linkedin.com/in/pushpendra-parihar2025/" target="_blank" rel="noopener noreferrer" className="footer-link" id="footer-linkedin">LINKEDIN</a>
           </div>
         </div>
       </footer>
@@ -141,7 +169,7 @@ function ProjectsPanel() {
       link: "https://public.tableau.com/app/profile/pushpendra.parihar/viz/Group17_SectionA_Dashboard_Final/1ExecutiveSummary",
       linkText: "View Dashboard ↗",
       bullets: [
-        "Led a 6-member team analyzing yield patterns across 707 districts and 55+ crops over a 22-year span",
+        "Collaborated in a 6-member team analyzing yield patterns across 707 districts and 55+ crops over a 22-year span",
         "Built Python ETL pipeline resolving 4,948 data quality issues in raw government datasets",
         "Designed interactive Tableau dashboard with state, crop, and year filters for yield KPI tracking",
         "Identified eastern states\u2019 yield deficit vs. national median \u2014 informing NABARD credit allocation strategy",
@@ -151,14 +179,14 @@ function ProjectsPanel() {
       title: "Renewable Energy Potential vs. Generation Gap",
       date: "December 2025",
       context: "DVA Capstone",
-      stack: ["Python", "Pandas", "Excel", "Tableau"],
+      stack: ["Google Sheets", "Excel"],
       link: "https://github.com/makeprodigy/DVA-capstone-group-15",
       linkText: "View Repository ↗",
       bullets: [
-        "Led a 6-member team assessing generation-to-potential gaps across 5 renewable sources and Indian states",
-        "Engineered cleaning pipeline to standardize mixed-unit government data (MW/MU) for cross-source comparison",
+        "Collaborated in a 6-member team assessing generation-to-potential gaps across 5 renewable sources and Indian states",
+        "Standardized mixed-unit government data (MW/MU) using Excel and Google Sheets for cross-source comparison",
         "Defined CUF and Potential\u2013Capacity Gap KPIs to rank states by untapped investment opportunity",
-        "Delivered Tableau dashboard with multi-filter support for renewable infrastructure planning",
+        "Developed comprehensive spreadsheet reports and charts to support renewable infrastructure planning",
       ],
     },
   ];
