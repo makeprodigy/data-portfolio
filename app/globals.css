@@ -173,6 +173,28 @@ body {
 .project-bullets li::before { content:'▸'; color: var(--accent); font-size: 9px; margin-top: 3px; }
 .project-bullets strong { color: var(--text-primary); font-weight: 500; }
 
+.project-link-wrapper {
+  margin-top: 18px;
+  display: flex;
+}
+.project-link {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--accent);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--border-active);
+  background: var(--bg-base);
+  transition: all 0.2s ease;
+}
+.project-link:hover {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+
 /* ── SKILLS ── */
 .skills-grid {
   display: grid; grid-template-columns: 1fr 1fr; gap: 1px;

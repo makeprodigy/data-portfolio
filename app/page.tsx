@@ -138,6 +138,8 @@ function ProjectsPanel() {
       date: "April 2026",
       context: "DVA Capstone",
       stack: ["Python", "Pandas", "Tableau", "Jupyter"],
+      link: "https://public.tableau.com/app/profile/pushpendra.parihar/viz/Group17_SectionA_Dashboard_Final/1ExecutiveSummary",
+      linkText: "View Dashboard ↗",
       bullets: [
         "Led a 6-member team analyzing yield patterns across 707 districts and 55+ crops over a 22-year span",
         "Built Python ETL pipeline resolving 4,948 data quality issues in raw government datasets",
@@ -150,6 +152,8 @@ function ProjectsPanel() {
       date: "December 2025",
       context: "DVA Capstone",
       stack: ["Python", "Pandas", "Excel", "Tableau"],
+      link: "https://github.com/makeprodigy/DVA-capstone-group-15",
+      linkText: "View Repository ↗",
       bullets: [
         "Led a 6-member team assessing generation-to-potential gaps across 5 renewable sources and Indian states",
         "Engineered cleaning pipeline to standardize mixed-unit government data (MW/MU) for cross-source comparison",
@@ -178,6 +182,13 @@ function ProjectsPanel() {
               <li key={j}><span>{b}</span></li>
             ))}
           </ul>
+          {p.link && (
+            <div className="project-link-wrapper">
+              <a href={p.link} target="_blank" rel="noopener noreferrer" className="project-link">
+                {p.linkText}
+              </a>
+            </div>
+          )}
         </article>
       ))}
     </div>
